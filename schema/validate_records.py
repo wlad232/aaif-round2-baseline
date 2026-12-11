@@ -55,8 +55,8 @@ def check(record: object) -> list[str]:
     if not isinstance(record, dict):
         return ["record: not an object"]
 
-    if record.get("schema_version") != "aaif-aad-case-record/0.2":
-        errors.append("schema_version: must be aaif-aad-case-record/0.2")
+    if record.get("schema_version") not in {"aaif-aad-case-record/0.2", "aaif-aad-case-record/0.2.1"}:
+        errors.append("schema_version: must be aaif-aad-case-record/0.2 or /0.2.1")
 
     implementation = record.get("implementation")
     if not isinstance(implementation, dict):
@@ -82,9 +82,10 @@ def check(record: object) -> list[str]:
         if "policy" in declared and declared["policy"] not in POLICY:
             errors.append(f"declared.policy: must be one of {sorted(POLICY)}")
 
+    measured = isinstance(declared, dict) and declared.get("status") == "measured"
     start = record.get("start_event")
-    if case in {"1", "3", "4"} and not isinstance(start, dict):
-        errors.append("start_event: required for cases 1, 3 and 4")
+    if case in {"1", "3", "4"} and measured and not isinstance(start, dict):
+        errors.append("start_event: required for cases 1, 3 and 4 when declared.status is measured")
     if isinstance(start, dict):
         for key in ("name", "time", "source"):
             need(start, key, "start_event")
@@ -92,6 +93,8 @@ def check(record: object) -> list[str]:
             errors.append("start_event.time: must be an ISO-8601 date-time")
 
     decision = record.get("decision")
+    if case == "3" and measured and decision is None:
+        errors.append("decision: required for case 3 when declared.status is measured")
     if decision is not None:
         if not isinstance(decision, dict):
             errors.append("decision: not an object")
@@ -108,9 +111,9 @@ def check(record: object) -> list[str]:
                 errors.append("decision.status_observed: must be a boolean")
             if "time" in decision and not is_time(decision["time"]):
                 errors.append("decision.time: must be an ISO-8601 date-time")
-            if case == "3":
+            if case == "3" and measured:
                 if not isinstance(decision.get("declared_bound_s"), (int, float)):
-                    errors.append("decision.declared_bound_s: required for case 3")
+                    errors.append("decision.declared_bound_s: required for case 3 when declared.status is measured")
                 observed = decision.get("status_observed", True)
                 if observed and not isinstance(decision.get("status_age_s"), (int, float)):
                     errors.append("decision.status_age_s: required for case 3 when status_observed is true")

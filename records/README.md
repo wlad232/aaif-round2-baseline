@@ -22,7 +22,9 @@ The file must validate against `schema/case-record.schema.json` and pass
 - **Label.** `independently_run` or `author_operated`. A run by the implementation's own operator is
   never labelled independent.
 - **Case.** One of `1, 2, 3, 4, 5, 5a, 5b, 6, 7, 8` from the #22 appendix.
-- **Start event** for cases 1, 3 and 4: what started the clock, when, and where that time comes from.
+- **Start event** for cases 1, 3 and 4 **when `declared.status` is `measured`**: what started the clock,
+  when, and where that time comes from. A `not_measured` record cites no start event — a record that says
+  it did not measure must not invent a timestamp to satisfy the schema.
 - **Decision.** Outcome and reason code. The reason code is the implementation's own, **verbatim in its
   own case** (`DELEGATION_PROOF_DENIED` and `state_unproven` are both fine): a reader matches it against
   that implementation's published vocabulary, so the format does not normalise it.

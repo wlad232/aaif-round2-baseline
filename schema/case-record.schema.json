@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/wlad232/aaif-round2-baseline/schema/case-record.schema.json",
-  "title": "AAIF I&T delegated-authority case record (0.2)",
-  "description": "One record per implementation per case for a comparison round. Fields follow the record requirements drafted in wg-identity-and-trust #13 (terms draft 0.2, section 7) and the residual rule of #22. 0.2 takes in the reviews on wg-identity-and-trust#32: reason codes verbatim in the implementation's own case, a status identifier that need not be a counter, a status source, a status-observed flag so a record can say that a decision rested on no status read, the scope of the evidence digest, and an optional verify block for signed decisions.",
+  "title": "AAIF I&T delegated-authority case record (0.2.1)",
+  "description": "One record per implementation per case for a comparison round. Fields follow the record requirements drafted in wg-identity-and-trust #13 (terms draft 0.3, section 7) and the residual rule of #22. 0.2 took in the reviews on wg-identity-and-trust#32. 0.2.1 conditions the case 1/3/4 requirements on declared.status: a record that says not_measured has no start event to cite, and a schema that demands one invites placeholder timestamps, which is the defect this format exists to prevent. Records declaring 0.2 remain valid; new records should declare 0.2.1.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,11 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "aaif-aad-case-record/0.2"
+      "enum": [
+        "aaif-aad-case-record/0.2",
+        "aaif-aad-case-record/0.2.1"
+      ],
+      "description": "0.2 records remain valid; new records should declare 0.2.1."
     },
     "implementation": {
       "type": "object",
@@ -282,6 +286,10 @@
   "allOf": [
     {
       "if": {
+        "required": [
+          "case",
+          "declared"
+        ],
         "properties": {
           "case": {
             "enum": [
@@ -289,11 +297,18 @@
               "3",
               "4"
             ]
+          },
+          "declared": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "measured"
+              }
+            }
           }
-        },
-        "required": [
-          "case"
-        ]
+        }
       },
       "then": {
         "required": [
@@ -303,14 +318,25 @@
     },
     {
       "if": {
+        "required": [
+          "case",
+          "declared"
+        ],
         "properties": {
           "case": {
             "const": "3"
+          },
+          "declared": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "measured"
+              }
+            }
           }
-        },
-        "required": [
-          "case"
-        ]
+        }
       },
       "then": {
         "required": [
@@ -327,49 +353,25 @@
     },
     {
       "if": {
-        "properties": {
-          "case": {
-            "const": "3"
-          }
-        },
         "required": [
-          "case"
-        ]
-      },
-      "then": {
-        "required": [
+          "case",
           "decision"
         ],
-        "properties": {
-          "decision": {
-            "required": [
-              "declared_bound_s"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "if": {
         "properties": {
           "case": {
             "const": "3"
           },
           "decision": {
+            "required": [
+              "status_observed"
+            ],
             "properties": {
               "status_observed": {
                 "const": true
               }
-            },
-            "required": [
-              "status_observed"
-            ]
+            }
           }
-        },
-        "required": [
-          "case",
-          "decision"
-        ]
+        }
       },
       "then": {
         "properties": {
@@ -379,6 +381,26 @@
             ]
           }
         }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "case"
+        ],
+        "properties": {
+          "case": {
+            "enum": [
+              "5a",
+              "5b"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "limit"
+        ]
       }
     }
   ]

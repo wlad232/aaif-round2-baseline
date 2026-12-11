@@ -1,5 +1,5 @@
 {
-  "schema_version": "aaif-aad-case-record/0.2",
+  "schema_version": "aaif-aad-case-record/0.2.1",
   "implementation": {
     "name": "example-implementation",
     "release": "example-2026.11",
