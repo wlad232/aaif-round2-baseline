@@ -50,6 +50,7 @@ the manifest, not as a pass.
 - `records/` — the record set as submitted, `records/index.json` (the list a reader checks against, with
   each file's SHA-256 and who checked it) and the submission/review rules in `records/README.md`.
 - `scripts/` — `check.sh` (validator, records, index) and `check_index.py` (index completeness and digests).
+- `docs/round2-records-section.md` — draft section for the 18 December write-up: what was checked, against which revision, and what is open.
 
 ## What this does not claim
 
