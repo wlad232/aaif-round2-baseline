@@ -1,0 +1,23 @@
+{
+  "schema_version": "aaif-aad-records-index/0.1",
+  "updated_at": "2026-12-13",
+  "maintainer": "Vlad Kostitsyn / Alakris",
+  "rule": "The maintainer checks shape, completeness, the reason-code rule and the residual rule, and does not judge conformance. The maintainer does not check their own implementation's records; a different named participant does, and the entry states who.",
+  "entries": [
+    {
+      "id": "prism-id-session-lifetime-2026-12-07",
+      "kind": "statement",
+      "implementation": "Prism ID",
+      "release": "untagged",
+      "revision": "9f3a14c01cf14734a7f07cc667492528bae88447",
+      "label": "author_operated",
+      "path": "records/prism-id/statement-prism-session-lifetime.json",
+      "sha256": "5695689e8f546e8f912d270e68d025fa867a0a87cb46f6e63e3e27dc57152783",
+      "source": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7477416578",
+      "state": "pending_author_confirmation",
+      "validated_against": "aaif-aad-case-record/0.3",
+      "conversion": "Converted from the author's 0.2 fixture into the 0.3 statement form: kind and schema_version added, values unchanged. The author said he would regenerate the record against the 0.3 statement form and post its digest (issue #13, 12 December 2026); this entry will be replaced by his record and digest.",
+      "checked_by": "Vlad Kostitsyn / Alakris (shape, completeness, residual rule)"
+    }
+  ]
+}

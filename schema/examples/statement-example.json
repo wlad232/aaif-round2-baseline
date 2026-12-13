@@ -1,0 +1,23 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3",
+  "kind": "statement",
+  "implementation": {
+    "name": "example-implementation",
+    "release": "untagged",
+    "revision": "0000000000000000000000000000000000000000",
+    "operator": "example-operator",
+    "label": "author_operated",
+    "synthetic": true
+  },
+  "declared": {
+    "status": "not_measured",
+    "bound_s": 600
+  },
+  "evidence": {
+    "record_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "uri": "https://example.invalid/DESIGN.md",
+    "scope": "published_bundle"
+  },
+  "residual": "A declared lifetime is not a propagation bound: it says how long a signed credential may outlive a revocation, not how quickly the revocation reaches a verifier.",
+  "notes": "Illustrative shape only. Not a measurement, no implementation is named."
+}

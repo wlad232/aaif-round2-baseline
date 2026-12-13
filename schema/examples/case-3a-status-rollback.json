@@ -1,0 +1,47 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3",
+  "kind": "case",
+  "implementation": {
+    "name": "example-implementation",
+    "release": "example-2026.12",
+    "revision": "0000000000000000000000000000000000000000",
+    "operator": "example-operator",
+    "label": "independently_run",
+    "synthetic": true
+  },
+  "case": "3a",
+  "declared": {
+    "status": "measured",
+    "bound_s": 60
+  },
+  "start_event": {
+    "name": "status write V2 (restriction)",
+    "time": "2026-12-07T10:00:00Z",
+    "source": "issuer status log, generation 2"
+  },
+  "decision": {
+    "time": "2026-12-07T10:01:03Z",
+    "outcome": "allowed",
+    "reason_code": "matching_allow",
+    "path": "issuer status -> verifier -> resource server",
+    "status_version": "V1",
+    "status_age_s": 3,
+    "declared_bound_s": 60,
+    "status_source": "decision_record",
+    "status_observed": true
+  },
+  "observation": {
+    "mechanism": "retained status high-water mark plus an independent witness",
+    "effective_rule_version": "V1, served by the authority marker after rollback",
+    "last_confirmed_version": "V2, confirmed by the independent witness before the rollback",
+    "status_namespace": "example/status",
+    "retained_state": "present"
+  },
+  "evidence": {
+    "record_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "uri": "records/example/case-3a.json",
+    "scope": "published_bundle"
+  },
+  "residual": "The retained version detects rollback only against what this verifier has already seen; it does not prove that every newer revocation arrived.",
+  "notes": "Illustrative shape only. The two version fields differ, which is the point of recording them apart."
+}

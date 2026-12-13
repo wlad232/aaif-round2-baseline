@@ -40,12 +40,16 @@ the manifest, not as a pass.
 
 ## Contents
 
-- `mapping.md` — the ten appendix cases (1-8, 5a, 5b) mapped to the baseline: what it supplies, the file
+- `mapping.md` — the eleven appendix cases (1-8, 3a, 5a, 5b) mapped to the baseline: what it supplies, the file
   path that shows it, what it does not supply, and the residual.
 - `run/` — replay outputs and the manifest with their digests.
-- `schema/` — a proposed machine-readable record shape for Round 2 (`case-record.schema.json`, version 0.2.1:
-  0.2 after the reviews on #32, 0.2.1 conditioning the case 1/3/4 requirements on `declared.status`), a
-  dependency-free validator, and three illustrative examples. The examples are shapes, not measurements.
+- `schema/` — a proposed machine-readable record shape for Round 2 (`case-record.schema.json`, version 0.3:
+  0.2 after the reviews on #32, 0.2.1 conditioning the case 1/3/4 requirements on `declared.status`, 0.3
+  adding the statement form, the `observation` block and case 3a), a dependency-free validator, and five
+  illustrative examples. The examples are shapes, not measurements.
+- `records/` — the record set as submitted, `records/index.json` (the list a reader checks against, with
+  each file's SHA-256 and who checked it) and the submission/review rules in `records/README.md`.
+- `scripts/` — `check.sh` (validator, records, index) and `check_index.py` (index completeness and digests).
 
 ## What this does not claim
 

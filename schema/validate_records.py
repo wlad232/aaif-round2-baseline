@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Validate delegated-authority case records (aaif-aad-case-record/0.1).
+"""Validate delegated-authority records (aaif-aad-case-record/0.3).
 
 Dependency-free on purpose: a record can be checked by anyone, without
 installing a schema library. The checks below restate the schema in
 schema/case-record.schema.json; if the two disagree, the schema is the
 authority and this file is the bug.
+
+0.3 adds the statement form (`kind: statement`), the optional
+`observation` block and case 3a. Records that declare 0.2 or 0.2.1
+remain valid and need no `kind`.
 
 Usage:
     python3 validate_records.py schema/examples/*.json
@@ -23,14 +27,46 @@ from pathlib import Path
 REV = re.compile(r"^[0-9a-f]{40}$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 CODE = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{1,63}$")
-CASES = {"1", "2", "3", "4", "5", "5a", "5b", "6", "7", "8"}
+VERSIONS = {
+    "aaif-aad-case-record/0.2",
+    "aaif-aad-case-record/0.2.1",
+    "aaif-aad-case-record/0.3",
+}
+CASES = {"1", "2", "3", "3a", "4", "5", "5a", "5b", "6", "7", "8"}
+KINDS = {"case", "statement"}
 LABELS = {"independently_run", "author_operated"}
 STATUS = {"measured", "not_measured", "not_applicable", "not_emitted"}
+STATEMENT_STATUS = {"not_measured", "not_applicable"}
 SOURCE = {"decision_record", "public_status_at_decision", "not_applicable"}
 EVIDENCE_SCOPE = {"published_bundle", "private_record"}
 POLICY = {"stop", "finish_within", "not_applicable"}
 OBSERVED = {"stopped", "finished", "unknown", "not_applicable"}
 OUTCOME = {"allowed", "refused", "not_observed"}
+RETAINED = {"present", "missing", "offline", "untrusted", "not_applicable"}
+TOP_KEYS = {
+    "schema_version",
+    "kind",
+    "implementation",
+    "case",
+    "declared",
+    "start_event",
+    "decision",
+    "observation",
+    "in_flight",
+    "limit",
+    "evidence",
+    "residual",
+    "notes",
+}
+OBSERVATION_KEYS = {
+    "mechanism",
+    "effective_rule_version",
+    "last_confirmed_version",
+    "status_namespace",
+    "retained_state",
+    "notes",
+}
+STATEMENT_FORBIDDEN = ("case", "start_event", "decision", "in_flight", "limit")
 
 
 def is_time(value: object) -> bool:
@@ -55,8 +91,21 @@ def check(record: object) -> list[str]:
     if not isinstance(record, dict):
         return ["record: not an object"]
 
-    if record.get("schema_version") not in {"aaif-aad-case-record/0.2", "aaif-aad-case-record/0.2.1"}:
-        errors.append("schema_version: must be aaif-aad-case-record/0.2 or /0.2.1")
+    version = record.get("schema_version")
+    if version not in VERSIONS:
+        errors.append(f"schema_version: must be one of {sorted(VERSIONS)}")
+
+    kind = record.get("kind")
+    if kind is not None and kind not in KINDS:
+        errors.append(f"kind: must be one of {sorted(KINDS)}")
+    if version == "aaif-aad-case-record/0.3" and kind is None:
+        errors.append("kind: required for 0.3 records (case or statement)")
+    if kind is None:
+        kind = "case"
+
+    unknown = set(record) - TOP_KEYS
+    if unknown:
+        errors.append(f"unknown top-level keys: {sorted(unknown)}")
 
     implementation = record.get("implementation")
     if not isinstance(implementation, dict):
@@ -69,23 +118,32 @@ def check(record: object) -> list[str]:
         if implementation.get("label") not in LABELS:
             errors.append(f"implementation.label: must be one of {sorted(LABELS)}")
 
-    case = record.get("case")
-    if case not in CASES:
-        errors.append(f"case: must be one of {sorted(CASES)}")
+    if kind == "statement":
+        for key in STATEMENT_FORBIDDEN:
+            if key in record:
+                errors.append(f"{key}: must be absent in a statement record (a statement is not a case row)")
+    else:
+        case = record.get("case")
+        if case not in CASES:
+            errors.append(f"case: must be one of {sorted(CASES)}")
 
     declared = record.get("declared")
     if not isinstance(declared, dict):
         errors.append("declared: missing or not an object")
+        declared = {}
     else:
         if declared.get("status") not in STATUS:
             errors.append(f"declared.status: must be one of {sorted(STATUS)}")
+        if kind == "statement" and declared.get("status") not in STATEMENT_STATUS:
+            errors.append("declared.status: a statement is not a measurement, so it is not_measured or not_applicable")
         if "policy" in declared and declared["policy"] not in POLICY:
             errors.append(f"declared.policy: must be one of {sorted(POLICY)}")
 
-    measured = isinstance(declared, dict) and declared.get("status") == "measured"
+    case = record.get("case")
+    measured = declared.get("status") == "measured"
     start = record.get("start_event")
-    if case in {"1", "3", "4"} and measured and not isinstance(start, dict):
-        errors.append("start_event: required for cases 1, 3 and 4 when declared.status is measured")
+    if case in {"1", "3", "3a", "4"} and measured and not isinstance(start, dict):
+        errors.append("start_event: required for cases 1, 3, 3a and 4 when declared.status is measured")
     if isinstance(start, dict):
         for key in ("name", "time", "source"):
             need(start, key, "start_event")
@@ -93,8 +151,8 @@ def check(record: object) -> list[str]:
             errors.append("start_event.time: must be an ISO-8601 date-time")
 
     decision = record.get("decision")
-    if case == "3" and measured and decision is None:
-        errors.append("decision: required for case 3 when declared.status is measured")
+    if case in {"3", "3a"} and measured and decision is None:
+        errors.append(f"decision: required for case {case} when declared.status is measured")
     if decision is not None:
         if not isinstance(decision, dict):
             errors.append("decision: not an object")
@@ -111,14 +169,32 @@ def check(record: object) -> list[str]:
                 errors.append("decision.status_observed: must be a boolean")
             if "time" in decision and not is_time(decision["time"]):
                 errors.append("decision.time: must be an ISO-8601 date-time")
-            if case == "3" and measured:
+            if case in {"3", "3a"} and measured:
                 if not isinstance(decision.get("declared_bound_s"), (int, float)):
-                    errors.append("decision.declared_bound_s: required for case 3 when declared.status is measured")
+                    errors.append(f"decision.declared_bound_s: required for case {case} when declared.status is measured")
                 observed = decision.get("status_observed", True)
                 if observed and not isinstance(decision.get("status_age_s"), (int, float)):
-                    errors.append("decision.status_age_s: required for case 3 when status_observed is true")
+                    errors.append(f"decision.status_age_s: required for case {case} when status_observed is true")
                 if not observed and "status_age_s" in decision:
                     errors.append("decision.status_age_s: must be absent when status_observed is false")
+
+    observation = record.get("observation")
+    if observation is not None:
+        if not isinstance(observation, dict):
+            errors.append("observation: not an object")
+        else:
+            unknown_obs = set(observation) - OBSERVATION_KEYS
+            if unknown_obs:
+                errors.append(f"observation: unknown keys {sorted(unknown_obs)}")
+            if not isinstance(observation.get("mechanism"), str) or not observation.get("mechanism", "").strip():
+                errors.append("observation.mechanism: required and must be non-empty")
+            for key in ("effective_rule_version", "last_confirmed_version", "status_namespace"):
+                if key in observation and (not isinstance(observation[key], str) or not observation[key].strip()):
+                    errors.append(f"observation.{key}: must be a non-empty string")
+            if "retained_state" in observation and observation["retained_state"] not in RETAINED:
+                errors.append(f"observation.retained_state: must be one of {sorted(RETAINED)}")
+    if case == "3a" and observation is None:
+        errors.append("observation: required for case 3a (the rollback probe is the mechanism it records)")
 
     in_flight = record.get("in_flight")
     if in_flight is not None:
@@ -132,7 +208,7 @@ def check(record: object) -> list[str]:
 
     limit = record.get("limit")
     if case in {"5a", "5b"} and not isinstance(limit, dict):
-        errors.append("limit: required for cases 5a and 5b")
+        errors.append(f"limit: required for case {case}")
     if isinstance(limit, dict) and limit.get("kind") not in {"fixed_allocation", "pooled_draw"}:
         errors.append("limit.kind: must be fixed_allocation or pooled_draw")
 
@@ -150,9 +226,9 @@ def check(record: object) -> list[str]:
             if not isinstance(verify, dict):
                 errors.append("evidence.verify: not an object")
             else:
-                unknown = set(verify) - {"scheme", "key", "command", "uri"}
-                if unknown:
-                    errors.append(f"evidence.verify: unknown keys {sorted(unknown)}")
+                unknown_verify = set(verify) - {"scheme", "key", "command", "uri"}
+                if unknown_verify:
+                    errors.append(f"evidence.verify: unknown keys {sorted(unknown_verify)}")
 
     residual = record.get("residual")
     if not isinstance(residual, str) or not residual.strip():

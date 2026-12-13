@@ -8,3 +8,4 @@ python3 schema/validate_records.py schema/examples/*.json
 if compgen -G "records/*/*.json" > /dev/null; then
   python3 schema/validate_records.py records/*/*.json
 fi
+python3 scripts/check_index.py

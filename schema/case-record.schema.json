@@ -1,14 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/wlad232/aaif-round2-baseline/schema/case-record.schema.json",
-  "title": "AAIF I&T delegated-authority case record (0.2.1)",
-  "description": "One record per implementation per case for a comparison round. Fields follow the record requirements drafted in wg-identity-and-trust #13 (terms draft 0.3, section 7) and the residual rule of #22. 0.2 took in the reviews on wg-identity-and-trust#32. 0.2.1 conditions the case 1/3/4 requirements on declared.status: a record that says not_measured has no start event to cite, and a schema that demands one invites placeholder timestamps, which is the defect this format exists to prevent. Records declaring 0.2 remain valid; new records should declare 0.2.1.",
+  "title": "AAIF I&T delegated-authority case record (0.3)",
+  "description": "One record per implementation per case, or one statement record, for a comparison round. Fields follow the record requirements drafted in wg-identity-and-trust #13 (terms draft 0.3, section 7) and the residual rule of #22. 0.2 took in the reviews on #32. 0.2.1 conditions the case 1/3/4 requirements on declared.status: a record that says not_measured has no start event to cite, and a schema that demands one invites placeholder timestamps, which is the defect this format exists to prevent. 0.3 adds three things. (a) kind=statement: a record that carries pins, declared.status, the evidence digest and a residual without claiming a case, so an outside observation (issue #13, Prism ID) has a form that does not pretend to be a case row. (b) An optional observation block for the local mechanism notes that otherwise live only in residual prose: the mechanism, the rule version the decision actually enforced, the last status version independently confirmed, and what retained state survived a restart (issue #13, rollback probe; #22 row 3a). (c) Case 3a, adopted in #22 on 8 December. Records declaring 0.2 and 0.2.1 remain valid; new records should declare 0.3.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
     "implementation",
-    "case",
     "declared",
     "evidence",
     "residual"
@@ -17,9 +16,18 @@
     "schema_version": {
       "enum": [
         "aaif-aad-case-record/0.2",
-        "aaif-aad-case-record/0.2.1"
+        "aaif-aad-case-record/0.2.1",
+        "aaif-aad-case-record/0.3"
       ],
-      "description": "0.2 records remain valid; new records should declare 0.2.1."
+      "description": "0.2 and 0.2.1 records remain valid; new records should declare 0.3."
+    },
+    "kind": {
+      "enum": [
+        "case",
+        "statement"
+      ],
+      "default": "case",
+      "description": "'case' is a measurement row for one appendix case. 'statement' is a pinned observation that is not a case row: it carries no case, no start event and no decision, and its declared.status is not 'measured'. Absent means 'case' in 0.2 and 0.2.1 records."
     },
     "implementation": {
       "type": "object",
@@ -68,6 +76,7 @@
         "1",
         "2",
         "3",
+        "3a",
         "4",
         "5",
         "5a",
@@ -75,7 +84,8 @@
         "6",
         "7",
         "8"
-      ]
+      ],
+      "description": "The appendix case of wg-identity-and-trust#22. 3a (status rollback after a newer status was accepted) was adopted on 8 December 2026."
     },
     "declared": {
       "type": "object",
@@ -179,6 +189,49 @@
         "status_observed": {
           "type": "boolean",
           "description": "True when the decision rested on a status read. False when the status could not be read or was not consulted; status_version and status_age_s are then absent."
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Local mechanism notes that the case row would otherwise carry only in residual prose. For case 3a this block is required. It records what the decision actually enforced, not what the design intended.",
+      "required": [
+        "mechanism"
+      ],
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The local mechanism, in the implementation's own vocabulary: a root-bound kill switch, a reservation owner, a status high-water mark."
+        },
+        "effective_rule_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The version of the rule the decision actually enforced."
+        },
+        "last_confirmed_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The last status version independently confirmed for that change. It may differ from effective_rule_version; recording them apart is the point."
+        },
+        "status_namespace": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The namespace the versions are ordered within: an issuer, a server identifier plus schema, or an equivalent."
+        },
+        "retained_state": {
+          "enum": [
+            "present",
+            "missing",
+            "offline",
+            "untrusted",
+            "not_applicable"
+          ],
+          "description": "What survived a restart, as observed in the probe."
+        },
+        "notes": {
+          "type": "string"
         }
       }
     },
@@ -295,6 +348,7 @@
             "enum": [
               "1",
               "3",
+              "3a",
               "4"
             ]
           },
@@ -324,7 +378,10 @@
         ],
         "properties": {
           "case": {
-            "const": "3"
+            "enum": [
+              "3",
+              "3a"
+            ]
           },
           "declared": {
             "required": [
@@ -359,7 +416,10 @@
         ],
         "properties": {
           "case": {
-            "const": "3"
+            "enum": [
+              "3",
+              "3a"
+            ]
           },
           "decision": {
             "required": [
@@ -400,6 +460,89 @@
       "then": {
         "required": [
           "limit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "statement"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "kind"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "case"
+              ]
+            },
+            {
+              "required": [
+                "start_event"
+              ]
+            },
+            {
+              "required": [
+                "decision"
+              ]
+            },
+            {
+              "required": [
+                "in_flight"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "declared": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_measured",
+                  "not_applicable"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "case"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "case": {
+            "const": "3a"
+          }
+        },
+        "required": [
+          "case"
+        ]
+      },
+      "then": {
+        "required": [
+          "observation"
         ]
       }
     }

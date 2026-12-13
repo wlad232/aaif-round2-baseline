@@ -1,0 +1,24 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3",
+  "kind": "statement",
+  "implementation": {
+    "name": "Prism ID",
+    "release": "untagged",
+    "revision": "9f3a14c01cf14734a7f07cc667492528bae88447",
+    "operator": "Ilya Paveliev, UOR Foundation",
+    "label": "author_operated",
+    "synthetic": true
+  },
+  "declared": {
+    "status": "not_measured",
+    "policy": "not_applicable",
+    "bound_s": 691200
+  },
+  "evidence": {
+    "record_sha256": "b3a7e40635ea891aca2c3f228e01dfc816acc2531c0c1db7e4fdc445e942c9bd",
+    "uri": "https://github.com/UOR-Foundation/Foundry/blob/9f3a14c01cf14734a7f07cc667492528bae88447/identity/PROTOCOL.md",
+    "scope": "published_bundle"
+  },
+  "residual": "A prism/session/1 grant signed before revokeDevice stays valid until it expires, at most 8 days (691200 seconds). The frame asks for 7 days when it issues a session; the verifier refuses a session longer than 8 days. This is person and device identity, not agent identity, action level authorization, or live enforcement.",
+  "notes": "Fixture only, not a Round 1 or Round 2 measurement, and not a case in the issue 22 appendix. Foundry has no release tag at this revision; the pin is the commit. record_sha256 is the SHA-256 of identity/PROTOCOL.md at that commit, which states the residual. There is no measured run bundle."
+}
