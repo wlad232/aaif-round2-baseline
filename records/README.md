@@ -56,7 +56,9 @@ yet confirmed; the entry says so rather than presenting it as settled.
 - **In-flight policy and outcome** where an action was in flight, with a target-side observation or an
   explicit `unknown`.
 - **Evidence.** `record_sha256` digests what the record points at; `scope` says whether that is the
-  published bundle or a private record that stays with the implementation. `verify` is optional and
+  published bundle or a private record that stays with the implementation. When a claim rests on a
+  second source, add it to `evidence.sources` with its own `sha256` and a one-sentence `claim` — a
+  second digest in prose is not checked by the validator (0.3.1). `verify` is optional and
   names a signature scheme, key or offline command, so a signed decision can be checked for origin.
 - **Residual.** What the design knowingly leaves uncovered; required and non-empty.
 

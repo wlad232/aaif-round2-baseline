@@ -75,8 +75,11 @@ def main() -> int:
             fail(errors, f"{where}.state: must be one of {sorted(STATES)}")
         if not isinstance(entry.get("revision"), str) or not REV.match(entry["revision"]):
             fail(errors, f"{where}.revision: must be a 40-character lowercase hex commit")
-        if entry.get("validated_against") != "aaif-aad-case-record/0.3":
-            fail(errors, f"{where}.validated_against: must name the current schema revision")
+        if entry.get("validated_against") not in {
+            "aaif-aad-case-record/0.3",
+            "aaif-aad-case-record/0.3.1",
+        }:
+            fail(errors, f"{where}.validated_against: must name a current schema revision (0.3 or 0.3.1)")
 
         rel = entry.get("path")
         if not isinstance(rel, str) or not rel.startswith("records/"):

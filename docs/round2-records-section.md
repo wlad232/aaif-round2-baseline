@@ -27,6 +27,7 @@ implementation's records.
 | 0.2 | First version, after the reviews on #32 | The record requirements of #13 §7 needed a machine-checkable shape |
 | 0.2.1 | Case 1/3/4 requirements conditioned on `declared.status` | A record that declares `not_measured` has no start event to cite; demanding one invites placeholder timestamps. Found by re-running the validator against the records as served |
 | 0.3 | Statement form; `observation` block; case 3a | An outside observation is not a case row; the local mechanism notes (rule version actually enforced, last version independently confirmed, retained state) otherwise live only in residual prose; 3a was adopted in #22 |
+| 0.3.1 | `evidence.sources`: additional sources, each with its own digest and claim | A claim resting on two artifacts (case 5a: the portability output and the test log) otherwise puts the second digest in unchecked prose; found in the 14 December review on #32 |
 
 A validation result must name the revision it ran against. Two people can both be right and
 disagree when one of them ran an uncommitted edit.
@@ -41,15 +42,16 @@ for MintID, Proofable and Radiolaria OS):
 | `python3 schema/validate_records.py --dir records/` | `9f81222` (0.3) | 11/11 valid |
 | the same | `f70a5f6` (0.2.1) | 11/11 valid |
 | the same | `cf4ab1f` (0.2) | 8/11, the three failures all on the `start_event` requirement |
-| `python3 scripts/check_index.py` | `9f81222` | 1 entry, 1 record file, digests match |
+| `python3 scripts/check_index.py` | 0.3.1 | 2 entries, 2 record files, digests match |
 
 All 11 record files match their `MANIFEST.sha256` digests. The three 0.2 failures are
 `mintid-case-4`, `radiolaria_os-case-1` and `radiolaria_os-case-3`; 0.2.1 fixed the schema,
 not the records, and no record changed.
 
-The first index entry is Prism ID's declared session lifetime — a statement written from
-outside the implementations under test, recorded as `pending_author_confirmation` until its
-author regenerates it against the statement form.
+The index has two entries: Prism ID's declared session lifetime (a statement written from outside the
+implementations under test, `pending_author_confirmation` until its author regenerates it against the
+statement form) and AL.Next's case 3a probe bundle (eleven component observations, `author_operated`,
+confirmed by its author, envelope written by the maintainer at the author's request).
 
 ## Our own contribution, and its label
 
@@ -66,8 +68,12 @@ network, provider or real-world effect call occurred.
 - **Who checks the Radiolaria rows.** The maintainer does not check their own
   implementation's records. The Radiolaria replay and mapping are the maintainer's, so either
   another named participant re-checks those rows or the chairs do. #32.
-- **0.3 adoption.** The group has not yet agreed the statement form or the `observation`
-  block; they are published and in use for the index, not ratified by the round.
+- **0.3 and 0.3.1 adoption.** The group has not yet agreed the statement form, the `observation` block
+  or `evidence.sources`; they are published and in use for the index, not ratified by the round.
+- **Case 5a correction.** The Rev 6 record cites only the portability output; the test log with
+  `consumed_key_permanently_closed` is a second source (SHA-256 `5924a9b2…`). A correction note or new
+  revision binding both sources is the right path; Rev 6 stays byte-identical. The operator's matrix CSV
+  still differs on `in_flight_effect` and should be reconciled in the same correction.
 - **What the records cannot show.** A comparison end to end. Records state what each
   implementation declared, under which pins, with which residual; they are not independent
   measurements and they do not certify conformance.

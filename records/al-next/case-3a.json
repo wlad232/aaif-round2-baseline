@@ -1,0 +1,26 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3.1",
+  "kind": "case",
+  "implementation": {
+    "name": "AL.Next",
+    "release": "hosted",
+    "revision": "37bdedc2158ef8abeb3c1cc341d5c6de35776369",
+    "operator": "CoreryBlack",
+    "label": "author_operated"
+  },
+  "case": "3a",
+  "declared": {
+    "status": "not_measured"
+  },
+  "observation": {
+    "mechanism": "signed MySQL authority checkpoints and an independent MySQL witness, scoped by authority server UUID and schema; the binding and request were held fixed while read permission was withdrawn on one resource, with no delegation chain; outcomes only",
+    "notes": "Seven of the eleven probes stopped at precheck (precheck_Unknown) before policy ran, so effective_rule_version and last_confirmed_version are left unset here and stay per-probe in the bundle. Four probes reached policy: two matching_allow, two MatchingDeny, original spelling and case preserved. presented and witness_read are diagnostic reads taken after the decision; seen_before belongs to the test controller, not to a restarted verifier."
+  },
+  "evidence": {
+    "record_sha256": "7626db9b9bf3000e4aab3180a11fe0edc8839bd3b57e5038d0d5ed43129da5cf",
+    "uri": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-7668461865",
+    "scope": "published_bundle"
+  },
+  "residual": "A trusted checkpoint detects regression relative to that checkpoint; it cannot establish that every later revocation arrived. Restoring both stores to V1 together allowed the read again. An unavailable or untrusted witness blocks access, and the reason code alone cannot distinguish an outage from rollback. Recovery used known V2 snapshots; automatic recovery remains untested.",
+  "notes": "Evidence bundle: 11 JSONL lines; seven precheck_Unknown, two matching_allow, two MatchingDeny. The pre-merge build used Git tree 88c09275ad0db079b8244dd67acb654606e8893e, identical to the tree at revision 37bdedc2158ef8abeb3c1cc341d5c6de35776369. The bundle is not copied here; it is the code block in the source comment and is digested by record_sha256."
+}

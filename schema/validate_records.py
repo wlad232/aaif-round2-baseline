@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate delegated-authority records (aaif-aad-case-record/0.3).
+"""Validate delegated-authority records (aaif-aad-case-record/0.3.1).
 
 Dependency-free on purpose: a record can be checked by anyone, without
 installing a schema library. The checks below restate the schema in
@@ -7,8 +7,8 @@ schema/case-record.schema.json; if the two disagree, the schema is the
 authority and this file is the bug.
 
 0.3 adds the statement form (`kind: statement`), the optional
-`observation` block and case 3a. Records that declare 0.2 or 0.2.1
-remain valid and need no `kind`.
+`observation` block and case 3a. 0.3.1 adds `evidence.sources`.
+Records that declare 0.2 or 0.2.1 remain valid and need no `kind`.
 
 Usage:
     python3 validate_records.py schema/examples/*.json
@@ -31,6 +31,7 @@ VERSIONS = {
     "aaif-aad-case-record/0.2",
     "aaif-aad-case-record/0.2.1",
     "aaif-aad-case-record/0.3",
+    "aaif-aad-case-record/0.3.1",
 }
 CASES = {"1", "2", "3", "3a", "4", "5", "5a", "5b", "6", "7", "8"}
 KINDS = {"case", "statement"}
@@ -229,6 +230,24 @@ def check(record: object) -> list[str]:
                 unknown_verify = set(verify) - {"scheme", "key", "command", "uri"}
                 if unknown_verify:
                     errors.append(f"evidence.verify: unknown keys {sorted(unknown_verify)}")
+        sources = evidence.get("sources")
+        if sources is not None:
+            if not isinstance(sources, list) or not sources:
+                errors.append("evidence.sources: must be a non-empty list")
+            else:
+                for position, source in enumerate(sources):
+                    where = f"evidence.sources[{position}]"
+                    if not isinstance(source, dict):
+                        errors.append(f"{where}: not an object")
+                        continue
+                    unknown_source = set(source) - {"sha256", "claim", "uri"}
+                    if unknown_source:
+                        errors.append(f"{where}: unknown keys {sorted(unknown_source)}")
+                    source_sha = source.get("sha256")
+                    if not isinstance(source_sha, str) or not SHA.match(source_sha):
+                        errors.append(f"{where}.sha256: must be a 64-character lowercase hex digest")
+                    if not isinstance(source.get("claim"), str) or not source.get("claim", "").strip():
+                        errors.append(f"{where}.claim: required and must be non-empty")
 
     residual = record.get("residual")
     if not isinstance(residual, str) or not residual.strip():

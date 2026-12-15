@@ -1,5 +1,5 @@
 {
-  "schema_version": "aaif-aad-case-record/0.2.1",
+  "schema_version": "aaif-aad-case-record/0.3.1",
   "implementation": {
     "name": "example-implementation",
     "release": "example-2026.11",
@@ -28,8 +28,16 @@
   },
   "evidence": {
     "record_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-    "scope": "published_bundle"
+    "scope": "published_bundle",
+    "sources": [
+      {
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "uri": "records/example/pytest-selection.log",
+        "claim": "The CONSUME parameterization of the same-key supersession test passed (line 456) and expects the key closed and the registry unchanged."
+      }
+    ]
   },
   "residual": "The aggregate claim holds only across the organisations covered by the same allocation policy; an unused share in one allocation cannot serve another.",
-  "notes": "Illustrative shape only. Not a measurement, no implementation is named."
+  "notes": "Illustrative shape only. Not a measurement, no implementation is named.",
+  "kind": "case"
 }

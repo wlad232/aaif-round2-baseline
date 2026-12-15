@@ -1,6 +1,6 @@
 {
   "schema_version": "aaif-aad-records-index/0.1",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "maintainer": "Vlad Kostitsyn / Alakris",
   "rule": "The maintainer checks shape, completeness, the reason-code rule and the residual rule, and does not judge conformance. The maintainer does not check their own implementation's records; a different named participant does, and the entry states who.",
   "entries": [
@@ -18,6 +18,21 @@
       "validated_against": "aaif-aad-case-record/0.3",
       "conversion": "Converted from the author's 0.2 fixture into the 0.3 statement form: kind and schema_version added, values unchanged. The author said he would regenerate the record against the 0.3 statement form and post its digest (issue #13, 12 December 2026); this entry will be replaced by his record and digest.",
       "checked_by": "Vlad Kostitsyn / Alakris (shape, completeness, residual rule)"
+    },
+    {
+      "id": "al-next-case-3a-2026-12-13",
+      "kind": "case",
+      "implementation": "AL.Next",
+      "release": "hosted",
+      "revision": "37bdedc2158ef8abeb3c1cc341d5c6de35776369",
+      "label": "author_operated",
+      "path": "records/al-next/case-3a.json",
+      "sha256": "d771aa9ad15326faf0a10cfd29c30db6eb421dc2331930bf86122d6503a723d3",
+      "source": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-7674655582",
+      "state": "confirmed",
+      "validated_against": "aaif-aad-case-record/0.3.1",
+      "checked_by": "Vlad Kostitsyn / Alakris: shape, completeness, residual rule. Results not re-run; the implementation author ran the experiment.",
+      "note": "Envelope written by the maintainer at the author's request from his 13 December details and the probe bundle. All eleven component observations are the evidence; the bundle digest was recomputed from the source comment (7626db9b…, 11 lines, LF). Original reason codes kept: seven precheck_Unknown, two matching_allow, two MatchingDeny."
     }
   ]
 }
