@@ -1,6 +1,6 @@
 {
   "schema_version": "aaif-aad-records-index/0.1",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-24",
   "maintainer": "Vlad Kostitsyn / Alakris",
   "rule": "The maintainer checks shape, completeness, the reason-code rule and the residual rule, and does not judge conformance. The maintainer does not check their own implementation's records; a different named participant does, and the entry states who.",
   "entries": [
@@ -14,10 +14,10 @@
       "path": "records/prism-id/statement-prism-session-lifetime.json",
       "sha256": "5695689e8f546e8f912d270e68d025fa867a0a87cb46f6e63e3e27dc57152783",
       "source": "https://github.com/aaif/wg-identity-and-trust/issues/13#issuecomment-7477416578",
-      "state": "pending_author_confirmation",
-      "validated_against": "aaif-aad-case-record/0.3",
-      "conversion": "Converted from the author's 0.2 fixture into the 0.3 statement form: kind and schema_version added, values unchanged. The author said he would regenerate the record against the 0.3 statement form and post its digest (issue #13, 12 December 2026); this entry will be replaced by his record and digest.",
-      "checked_by": "Vlad Kostitsyn / Alakris (shape, completeness, residual rule)"
+      "state": "confirmed",
+      "validated_against": "aaif-aad-case-record/0.3.1",
+      "conversion": "Converted from the author's 0.2 fixture into the 0.3 statement form: kind and schema_version added, values unchanged. The author confirmed the converted record and its digest (issue #13, 17 December 2026, comment 7821810039) and it is his regenerated record digest.",
+      "checked_by": "Vlad Kostitsyn / Alakris: shape, completeness, residual rule. Author confirmed 17 Dec 2026; @trinityinvestor's independent check."
     },
     {
       "id": "al-next-case-3a-2026-12-13",
@@ -33,6 +33,21 @@
       "validated_against": "aaif-aad-case-record/0.3.1",
       "checked_by": "Vlad Kostitsyn / Alakris: shape, completeness, residual rule. Results not re-run; the implementation author ran the experiment.",
       "note": "Envelope written by the maintainer at the author's request from his 13 December details and the probe bundle. All eleven component observations are the evidence; the bundle digest was recomputed from the source comment (7626db9b…, 11 lines, LF). Original reason codes kept: seven precheck_Unknown, two matching_allow, two MatchingDeny."
+    },
+    {
+      "id": "al-next-case-2-2026-12-17",
+      "kind": "case",
+      "implementation": "AL.Next",
+      "release": "experimental worktree (2026-12-17)",
+      "revision": "5bf629b8ab0008868e585500eec3105a4dfa8ff0",
+      "label": "author_operated",
+      "path": "records/al-next/case-2.json",
+      "sha256": "d88f7defce1732fc0764213157075e5fd44fdee54ea701527740042bdcd41bc2",
+      "source": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-7900719485",
+      "state": "confirmed",
+      "validated_against": "aaif-aad-case-record/0.3.1",
+      "checked_by": "Vlad Kostitsyn / Alakris: shape, completeness, residual rule. Results not re-run; the implementation author ran the experiment.",
+      "note": "Envelope posted by the author. The revision pins the base only: served_revision discloses local test changes and the later harness commit 0da51438 (PR #80). Indexed on that disclosure; the entry does not claim reproducibility at a single commit. Verified: record validates against 0.3.1; record_sha256 = 60bd30ce... (5 baseline JSONL lines); network-probes digest = 3685f1bd... (72 steps); the two sanitized log digests are the author's and were not recomputable from the comment."
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "case": "2",
+  "decision": {
+    "outcome": "refused",
+    "path": "POST /items/7",
+    "reason_code": "NoMatchingAllow",
+    "time": "2026-12-17T13:12:01Z"
+  },
+  "declared": {
+    "status": "not_applicable"
+  },
+  "evidence": {
+    "record_sha256": "60bd30ce42296647c04a77a676f20f45000483c636bbe21d5c4306e48f89c433",
+    "scope": "published_bundle",
+    "sources": [
+      {
+        "claim": "evidence/test.txt records 7 completed Rust test executions with local paths and database names redacted.",
+        "sha256": "cc041c649a16b8ef6a2a0b3ddaa52ece58ca0c47337d3fdbd5645ab4bc2997ab"
+      },
+      {
+        "claim": "evidence/network-probes.jsonl contains 72 step observations over three rounds, including three separate approval-enabled controls.",
+        "sha256": "3685f1bddb17ce344dba1fd7f4f4bc3c39476f5736710a53d8019963cde5df24"
+      },
+      {
+        "claim": "evidence/network-tests.txt records 29 completed Rust test executions with local paths and database names redacted.",
+        "sha256": "4ce7f07b4a0330592957296dbb5949ce74ce05d941860a025b6aace55b2840f3"
+      }
+    ]
+  },
+  "implementation": {
+    "label": "author_operated",
+    "name": "AL.Next",
+    "operator": "CoreryBlack",
+    "release": "experimental worktree (2026-12-17)",
+    "revision": "5bf629b8ab0008868e585500eec3105a4dfa8ff0",
+    "served_revision": "Base plus local test changes. Exact executable revision unavailable. The Case 2 harness was subsequently committed in 0da51438eada08cadc42ca7d2a0a12765f8bb327 and merged in PR #80.",
+    "synthetic": true
+  },
+  "in_flight": {
+    "observed": "not_applicable",
+    "policy": "not_applicable",
+    "target_observation": "At 1797513121036 Unix ms the target remained at revision 7 with approval unset, zero ledger entries, zero business write audits and one denial audit in the isolated fixture."
+  },
+  "kind": "case",
+  "notes": "The revision pins the base only. record_sha256 covers the five baseline JSONL lines. The 72 network snapshots are a separate source. The two sanitized logs are retained locally. The Round 2 outcome refused corresponds to Denied with NoMatchingAllow. Unknown alone establishes neither denial nor business effect.",
+  "observation": {
+    "mechanism": "The same authenticated subject and app use one source-only purchasing binding. The SDK returns Denied for approve. The receiver checks the denial audit by ID and inspects the target, business ledger and write audit.",
+    "notes": "Primary comparison: baseline lines 1 and 3. The sourcing record says allow. The approval returned Denied. Audit 87ba3726-680d-4ee1-83ba-7b73cc14f6e4 supplies decided_at in Unix seconds. The receiver snapshot uses the test host clock in milliseconds. Exact replay returned Unknown."
+  },
+  "residual": "The effective sourcing scope was seeded. The parent ceiling and delegation were assumed. Only one synthetic receiver and the sampled tables and times were observed. No independent proof of non-execution, other routes, issuance, revocation, or production effects.",
+  "schema_version": "aaif-aad-case-record/0.3.1"
+}
