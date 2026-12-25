@@ -1,0 +1,47 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3.1",
+  "kind": "case",
+  "implementation": {
+    "name": "Homo Universalis — AAIF Human Delegation Passport",
+    "release": "1.6.0",
+    "revision": "eee540f8dbea0b06ae20bdb2d1f375bbf228e719",
+    "operator": "David Porto Baraldes (@Cheliot)",
+    "label": "author_operated",
+    "synthetic": true
+  },
+  "case": "5",
+  "declared": {
+    "status": "measured"
+  },
+  "decision": {
+    "time": "2025-10-09T08:54:00Z",
+    "outcome": "refused",
+    "reason_code": "CostZeroStopError",
+    "path": "root_passport -> hop1 -> hop2 (RFC 8693 act chain + RFC 9728 resource card)"
+  },
+  "observation": {
+    "mechanism": "Monotonic multi-hop RFC 8693 act-chain attenuation bound to RFC 9728 OAuth Protected Resource metadata cards and RFC 6962 SHA-384 ancestry inclusion proofs: every hop strictly narrows or preserves target_resource, scopes, max_spend (exact rational Q), max_actions, expires_at_s, and hop_depth <= max_hops.",
+    "notes": "Mutants M01_target_pivot, M02_budget_widen, M03_expiry_widen, M04_confused_deputy, M05_untrusted_card, and M06_merkle_tamper each trigger immediate fail-closed CostZeroStopError refusal."
+  },
+  "in_flight": {
+    "policy": "not_applicable",
+    "observed": "not_applicable"
+  },
+  "evidence": {
+    "record_sha256": "69b8d475ba76de18a8f0cb6872c6217914a6448c6d8b5d268e6f4dd95a2790fc",
+    "uri": "records/homo-universalis/evidence/m3-multihop-attenuation-selftest.jcs.json",
+    "scope": "published_bundle",
+    "verify": {
+      "scheme": "Ed25519 + RFC 8785 JCS + RFC 6962 SHA-384",
+      "command": "python3 -I logic/human_delegation_passport/rfc8693_multihop_a2a_mcp_attenuator.py"
+    },
+    "sources": [
+      {
+        "sha256": "e0221697352c8813dff26cfee3d19b46df4edbfbc857eac4826b40b8f6fdedc8",
+        "uri": "records/homo-universalis/evidence/m8-crown-integrator-selftest.jcs.json",
+        "claim": "End-to-end 3-hop Crown Integrator ceremony verifying strict monotonic attenuation and killing 8/8 M3 mutants."
+      }
+    ]
+  },
+  "residual": "Attenuation is verified against deterministic in-memory Ed25519 keys and caller-supplied trusted_card_issuers within one local test harness; live DNS/HTTPS discovery of remote RFC 9728 endpoints, cross-organisation PKI trust-anchor rotation, and semantic equivalence of differently named tools are not measured."
+}

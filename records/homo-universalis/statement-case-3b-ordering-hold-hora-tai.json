@@ -1,0 +1,36 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3.1",
+  "kind": "statement",
+  "implementation": {
+    "name": "Homo Universalis — AAIF Human Delegation Passport",
+    "release": "1.6.0",
+    "revision": "eee540f8dbea0b06ae20bdb2d1f375bbf228e719",
+    "operator": "David Porto Baraldes (@Cheliot)",
+    "label": "author_operated",
+    "synthetic": true
+  },
+  "declared": {
+    "status": "not_measured"
+  },
+  "observation": {
+    "mechanism": "Complementary Case 3b coarse-clock timestamp-tie gate (step_2_ts == revoked_at_s == 1760000075 -> fail-closed HOLD_PENDING_ORDERING_EVIDENCE with contested 40/80 frozen in escrow until an Ed25519 causal transparency-log sequence witness resolves tie -> SPLIT_PRO_RATA_FENCED or FULL_RELEASE_PROVEN_PRE_REVOCATION), keeping HORA-TAI organizational responsibility and closure records strictly non-conflated with technical pass/fail (affects_technical_conformance_verdict == False).",
+    "retained_state": "present"
+  },
+  "evidence": {
+    "record_sha256": "77cfe7846397681935802c0f499ad7c53b427a4dcec352a4c9a61c72624ffd65",
+    "uri": "records/homo-universalis/evidence/m9-case-1-5-3b-bundle.jcs.json",
+    "scope": "published_bundle",
+    "verify": {
+      "scheme": "Ed25519 + RFC 8785 JCS",
+      "command": "python3 -I logic/human_delegation_passport/mid_execution_revocation_and_ordering_hold_vector.py"
+    },
+    "sources": [
+      {
+        "sha256": "f3b4f033a3b6adfa3bd2a776b84e42a66e8e0fd1dacf8fa82815267ce89bd6bf",
+        "uri": "records/homo-universalis/evidence/m9-selftest.jcs.json",
+        "claim": "Self-test killing M04 (equal causal sequence), M05 (forged witness key), M06 (retroactive risk-owner override without witness), and M07 (org-record verdict conflation)."
+      }
+    ]
+  },
+  "residual": "Recorded as a statement rather than a case row because Case 3b (same-second coarse-clock tie without sub-second causal ordering) is a proposed complementary vector alongside Case 3a, not yet an adopted numbered row in the #22 appendix schema enum; causal ordering relies on a single trusted transparency-log witness key in a synthetic harness rather than a distributed multi-witness quorum."
+}
