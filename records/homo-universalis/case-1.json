@@ -1,0 +1,61 @@
+{
+  "schema_version": "aaif-aad-case-record/0.3.1",
+  "kind": "case",
+  "implementation": {
+    "name": "Homo Universalis — AAIF Human Delegation Passport",
+    "release": "1.6.0",
+    "revision": "eee540f8dbea0b06ae20bdb2d1f375bbf228e719",
+    "operator": "David Porto Baraldes (@Cheliot)",
+    "label": "author_operated",
+    "synthetic": true
+  },
+  "case": "1",
+  "declared": {
+    "status": "measured",
+    "policy": "stop",
+    "bound_s": 0
+  },
+  "start_event": {
+    "name": "Ed25519-signed human voice kill-switch revocation notice (t_rev = 1760000075)",
+    "time": "2025-10-09T08:54:35Z",
+    "source": "synthetic ceremony clock in supporting_artifacts.mid_execution_revocation (revoked_at_s = 1760000075)"
+  },
+  "decision": {
+    "time": "2025-10-09T08:54:40Z",
+    "outcome": "refused",
+    "reason_code": "FENCED_COST_ZERO_STOP",
+    "path": "human -> hop1 -> hop2 -> hop3 -> remediation_plan"
+  },
+  "observation": {
+    "mechanism": "Root-bound Ed25519 W3C VC 2.0 voice revocation notice checked at dispatch and RFC 6962 SHA-384 Merkle step ledger append, paired with PRO_RATA dual-signed escrow fencing (SPLIT_PRO_RATA_FENCED: pre-revocation Step 1 accessibility_audit at 1760000070 settled 40/80, post-revocation Step 2 remediation_plan at 1760000080 fenced and refunded 40/80).",
+    "retained_state": "present",
+    "notes": "Independently executed 9/9 times across Python 3.11, 3.12 and 3.13 by @CoreryBlack (aaif/wg-identity-and-trust#22 comment 7917978649); this record itself is labelled author_operated because the operator produced and pinned this bundle."
+  },
+  "in_flight": {
+    "policy": "stop",
+    "observed": "stopped",
+    "target_observation": "Step 1 (accessibility_audit, completed_at_s = 1760000070 < t_rev = 1760000075) committed to pre-revocation STH 4eb5463995bf... and settled 40/80; Step 2 (remediation_plan, attempted_at_s = 1760000080 > t_rev) refused with zero post-revocation ledger append and 40/80 refunded."
+  },
+  "evidence": {
+    "record_sha256": "77cfe7846397681935802c0f499ad7c53b427a4dcec352a4c9a61c72624ffd65",
+    "uri": "records/homo-universalis/evidence/m9-case-1-5-3b-bundle.jcs.json",
+    "scope": "published_bundle",
+    "verify": {
+      "scheme": "Ed25519 + RFC 8785 JCS + RFC 6962 SHA-384",
+      "command": "python3 -I logic/human_delegation_passport/mid_execution_revocation_and_ordering_hold_vector.py"
+    },
+    "sources": [
+      {
+        "sha256": "f3b4f033a3b6adfa3bd2a776b84e42a66e8e0fd1dacf8fa82815267ce89bd6bf",
+        "uri": "records/homo-universalis/evidence/m9-selftest.jcs.json",
+        "claim": "Deterministic 8/8 adversarial mutant self-test output for mid-execution revocation fencing and Case 3b same-second tie HOLD."
+      },
+      {
+        "sha256": "e0221697352c8813dff26cfee3d19b46df4edbfbc857eac4826b40b8f6fdedc8",
+        "uri": "records/homo-universalis/evidence/m8-crown-integrator-selftest.jcs.json",
+        "claim": "End-to-end 8-module Crown Integrator self-test killing 64/64 adversarial delegation and escrow mutants under python3 -I."
+      }
+    ]
+  },
+  "residual": "All three hops (hop1, hop2, hop3), the Merkle step ledger, and the escrow arbiter execute in a single-process deterministic Python stdlib harness over synthetic epoch timestamps; cross-network revocation propagation latency, clock skew across independent hosts, and physical side-effect rollback outside the escrow ledger are not measured."
+}

@@ -1,0 +1,1 @@
+{"all_passed":true,"mutants":{"M01_target_pivot":true,"M02_budget_widen":true,"M03_expiry_widen":true,"M04_confused_deputy":true,"M05_untrusted_card":true,"M06_merkle_tamper":true,"M07_voice_revocation":true,"M08_salt_collision":true},"mutants_killed":8,"protocol_id":"HDP-M3-RFC8693-A2A-MCP-ATTENUATOR-V1","total_mutants":8}
