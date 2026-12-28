@@ -57,7 +57,7 @@
       "revision": "eee540f8dbea0b06ae20bdb2d1f375bbf228e719",
       "label": "author_operated",
       "path": "records/homo-universalis/case-1.json",
-      "sha256": "22c6818e9a5fecb38db98303f608213579fe2c9c6cac1b6b15536f9d101a0d56",
+      "sha256": "f4b06d78c7e08d45ef2daa728ba7eda798c9ed6013a77bd90a12a80ef0763d1c",
       "source": "https://github.com/aaif/wg-identity-and-trust/issues/22#issuecomment-8071535593",
       "state": "confirmed",
       "validated_against": "aaif-aad-case-record/0.3.1",

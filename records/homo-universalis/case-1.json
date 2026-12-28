@@ -29,7 +29,7 @@
   "observation": {
     "mechanism": "Root-bound Ed25519 W3C VC 2.0 voice revocation notice checked at dispatch and RFC 6962 SHA-384 Merkle step ledger append, paired with PRO_RATA dual-signed escrow fencing (SPLIT_PRO_RATA_FENCED: pre-revocation Step 1 accessibility_audit at 1760000070 settled 40/80, post-revocation Step 2 remediation_plan at 1760000080 fenced and refunded 40/80).",
     "retained_state": "present",
-    "notes": "Independently executed 9/9 times across Python 3.11, 3.12 and 3.13 by @CoreryBlack (aaif/wg-identity-and-trust#22 comment 7917978649); this record itself is labelled author_operated because the operator produced and pinned this bundle."
+    "notes": "Independently executed 9/9 times across Python 3.11, 3.12 and 3.13 by @CoreryBlack (aaif/wg-identity-and-trust#22 comment 7917978649); this record itself is labelled author_operated because the operator produced and pinned this bundle. Regarding declared.bound_s = 0: all hops share the same in-process revocation state (zero propagation delay — revocation takes effect immediately at t_rev = 1760000075); decision.time (1760000080, +5 s) is simply when Step 2 (remediation_plan) was next attempted by the synthetic ceremony schedule and synchronously refused at dispatch."
   },
   "in_flight": {
     "policy": "stop",
